@@ -1,0 +1,4 @@
+# Données : trop lourdes et publiques, voir README
+data/*.csv
+__pycache__/
+.ipynb_checkpoints/
