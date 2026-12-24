@@ -1,40 +1,40 @@
 # AASRG2 : détection d'anomalies réseau non supervisée
 
-TP « Machine Learning pour la sécurité des réseaux », sujet 2 (attaques zero-day), sur UNSW-NB15.
+Projet de TP « Machine Learning pour la sécurité des réseaux », sujet 2 (attaques zero-day).
+Louenas Merchiche et Islam Lameche.
 
-Cinq détecteurs (Isolation Forest, One-Class SVM, LOF, autoencodeur, K-means) apprennent **uniquement du trafic normal**. On mesure ensuite ce qu'ils détectent d'attaques jamais vues, et à quel prix en faux positifs.
+Cinq modèles apprennent **uniquement du trafic normal** du jeu UNSW-NB15. On mesure ensuite les attaques détectées et les fausses alertes.
 
-## Résultats principaux
-À compléter après exécution, à partir de `resultats/test_mean.csv`.
+## Résultats
+Autoencodeur, selon l'hypothèse choisie (seuil visant 1 % de faux positifs) :
 
-## Installation (Anaconda Prompt)
+| Hypothèse | Précision | Rappel | F1 | PR-AUC |
+|---|---|---|---|---|
+| Sans doublons, sans TTL | 89,4 % | 37,0 % | 0,522 | 0,787 |
+| Sans doublons, avec TTL | 89,8 % | 44,8 % | 0,598 | 0,821 |
+| Avec doublons, sans TTL | 96,7 % | 69,9 % | 0,811 | 0,933 |
+| Avec doublons, avec TTL | 96,4 % | 74,0 % | 0,837 | 0,948 |
+| Sans quasi-doublons, sans TTL | 82,4 % | 28,7 % | 0,424 | 0,722 |
+
+Le rapport complet est dans `docs/rapport.pdf`.
+
+## Utilisation
+1. Installer les bibliothèques, déjà présentes dans Anaconda : `pip install -r requirements.txt`
+2. Télécharger les deux CSV d'[UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset) (`UNSW_NB15_training-set.csv` et `UNSW_NB15_testing-set.csv`) et les placer dans `data/`.
+3. Lancer dans l'ordre :
 ```bash
-conda create -n tp-anomalies python=3.11
-conda activate tp-anomalies
-pip install -r requirements.txt
+python src/experiences.py   # tous les calculs, écrits dans resultats/
+python src/figures.py       # toutes les figures
 ```
+4. Ouvrir `notebooks/analyse.ipynb`.
 
-## Données
-Télécharger `UNSW_NB15_training-set.csv` et `UNSW_NB15_testing-set.csv` depuis la [page officielle](https://research.unsw.edu.au/projects/unsw-nb15-dataset) et les placer dans `data/`. Les noms des deux fichiers sont parfois inversés : le code reconnaît le train à ses 175 341 lignes.
-
-## Exécution
-```bash
-python src/experiences.py                  # toutes les expériences (la plus longue étape)
-python src/controles.py                    # comparaison à taux égal, dérive
-python src/figures.py                      # figures
-jupyter notebook notebooks/analyse.ipynb   # lecture guidée, à lancer en dernier
-```
-
-## Organisation
-| Dossier | Contenu |
+## Le code
+| Fichier | Rôle |
 |---|---|
-| `src/donnees.py` | chargement, nettoyage, sélection de variables, prétraitement |
-| `src/modeles.py` | les cinq détecteurs et leurs grilles |
-| `src/evaluation.py` | seuil et métriques |
-| `src/experiences.py`, `src/controles.py`, `src/figures.py` | expériences, contrôles, graphiques |
-| `notebooks/analyse.ipynb` | lecture guidée des résultats |
-| `resultats/`, `figures/` | tableaux CSV et images du rapport |
+| `src/outils.py` | données, modèles, métriques |
+| `src/experiences.py` | toutes les expériences |
+| `src/figures.py` | figures |
 
-## Sources et assistance
-- N. Moustafa, J. Slay, « UNSW-NB15: a comprehensive data set for network intrusion detection systems », MilCIS 2015.
+## Sources
+- N. Moustafa et J. Slay, « UNSW-NB15: a comprehensive data set for network intrusion detection systems », MilCIS, 2015.
 - Bibliothèques : scikit-learn, pandas, NumPy, matplotlib.

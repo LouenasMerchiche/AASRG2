@@ -1,0 +1,23 @@
+{
+  "Autoencodeur": {
+    "hidden_layer_sizes": [
+      128,
+      16,
+      128
+    ]
+  },
+  "LOF": {
+    "n_neighbors": 50
+  },
+  "K-means": {
+    "n_clusters": 400
+  },
+  "One-Class SVM": {
+    "nu": 0.01,
+    "gamma": 0.1
+  },
+  "Isolation Forest": {
+    "n_estimators": 200,
+    "max_samples": 4096
+  }
+}

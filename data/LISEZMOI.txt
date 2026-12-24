@@ -1,1 +1,1 @@
-Placer ici UNSW_NB15_training-set.csv et UNSW_NB15_testing-set.csv (voir README).
+Placer ici les deux CSV d'UNSW-NB15 (voir README).
