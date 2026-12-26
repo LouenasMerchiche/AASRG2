@@ -1,4 +1,5 @@
-# AASRG2 : détection d'anomalies réseau non supervisée
+# Modèles entrainés pour la détection d'attaques zero-day non supervisé
+ : détection d'anomalies réseau non supervisée
 
 Projet de TP « Machine Learning pour la sécurité des réseaux », sujet 2 (attaques zero-day).
 Louenas Merchiche et Islam Lameche.
