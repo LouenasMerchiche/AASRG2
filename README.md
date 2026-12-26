@@ -1,4 +1,4 @@
-# Modèles entrainés pour la détection d'attaques zero-day non supervisé
+# Unsupervised AI-Based Network Anomaly Detection for Zero-Day Attacks | Détection non supervisée des anomalies réseau pour identifier les attaques Zero-Day.
  : détection d'anomalies réseau non supervisée
 
 Projet de TP « Machine Learning pour la sécurité des réseaux », sujet 2 (attaques zero-day).
